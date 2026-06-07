@@ -1,0 +1,22 @@
+{
+  "SYSTEM_ID": "Region_Influence_Engine",
+  "TIER": "5",
+  "STATUS": "FINISHED",
+  "SOVEREIGN": true,
+  "CORE_FUNCTION": "Applies environmental, cultural, or contextual modifiers to systems or stories.",
+  "CLI_HOOK": "run --region --apply <region>",
+  "DEPENDENCIES": "Mythos_Capsule_Engine",
+  "INPUT_SCHEMA": "defined_per_run",
+  "OUTPUT_PATH": "./output/",
+  "OUTPUT_FORMAT": "JSONL",
+  "HARNESS": {
+    "ISOLATION": true,
+    "MERGE_ALLOWED": false,
+    "READ_OTHERS_OUTPUT": true,
+    "WRITE_OTHERS_OUTPUT": false,
+    "DRIFT_GUARD": true
+  },
+  "AUTHOR": "KillaB540703",
+  "STUDIO": "Consuming Fire Studio",
+  "GITHUB_REPO": "https://github.com/KillaB540703/Region_Influence_Engine"
+}
