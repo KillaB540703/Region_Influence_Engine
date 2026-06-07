@@ -10,6 +10,17 @@ import json
 import hashlib
 import datetime
 import os
+from pathlib import Path
+import sys
+
+# Add the system root to sys.path so we can import 'contracts'
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIR))
+
+from contracts.validator import (
+    validate_input,
+    validate_output
+)
 
 SYSTEM_ID = "Region_Influence_Engine"
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), '..', 'output')
@@ -20,12 +31,14 @@ def validate_input(payload: dict) -> bool:
 
 def write_output(result: dict):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    timestamp = datetime.datetime.utcnow().isoformat()
+    timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
     session_id = result.get("session_id", "unknown")
     filename = f"session_{session_id}_{timestamp[:10]}.json"
     filepath = os.path.join(OUTPUT_DIR, filename)
     result["system_id"] = SYSTEM_ID
     result["timestamp"] = timestamp
+    validate_output(result)
+
     result["sha256"] = hashlib.sha256(
         json.dumps(result, sort_keys=True).encode()
     ).hexdigest()
@@ -35,8 +48,7 @@ def write_output(result: dict):
     return filepath
 
 def run(payload: dict):
-    if not validate_input(payload):
-        raise ValueError(f"[{SYSTEM_ID}] Invalid input schema. Halting.")
+    validate_input(payload)
     result = {
         "session_id": payload["session_id"],
         "input_received": payload["input_data"],
